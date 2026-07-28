@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gex-crowding"
+version = "0.1.0"
+description = "GEX翻负信号 × 情绪拥挤度模型：量化策略开发"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.1",
+    "numpy>=1.25",
+    "requests>=2.31",
+    "yfinance>=0.2.30",
+    "beautifulsoup4>=4.12",
+    "lxml>=4.9",
+    "apscheduler>=3.10",
+    "sqlalchemy>=2.0",
+    "pyarrow>=14.0",
+    "python-dotenv>=1.0",
+    "loguru>=0.7",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+backtest = ["vectorbt>=0.26"]
+dev = ["pytest>=7.4", "ruff>=0.1", "ipython"]
+
+[project.scripts]
+gex-pipeline = "gex_crowding.main:run_pipeline"
+gex-scheduler = "gex_crowding.scheduler.tasks:run_scheduler"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
